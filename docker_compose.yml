@@ -2,13 +2,16 @@ version: '3.8'
 
 services:
   web:
-    build: .
+    image: anhhuy/my_hit_counter:latest
     ports:
       - "80:80"
     environment:
       - REDIS_HOST=redis-db
     depends_on:
       - redis-db
+    # QUAN TRỌNG: Gắn service vào mạng overlay để thấy nhau
+    networks:
+      - app-net
     deploy:
       replicas: 2
       placement:
@@ -18,10 +21,17 @@ services:
     image: redis:alpine
     volumes:
       - redis-data:/data
+    # QUAN TRỌNG: Gắn service vào mạng overlay
+    networks:
+      - app-net
     deploy:
       placement:
         constraints: [node.role == worker]
 
 volumes:
   redis-data:
-    driver: local
+
+# QUAN TRỌNG: Khai báo mạng Overlay driver
+networks:
+  app-net:
+    driver: overlay
