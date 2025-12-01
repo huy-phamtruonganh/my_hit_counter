@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "80:80"
+    environment:
+      - REDIS_HOST=redis-db
+    depends_on:
+      - redis-db
+    deploy:
+      replicas: 2
+      placement:
+        constraints: [node.role == manager]
+
+  redis-db:
+    image: redis:alpine
+    volumes:
+      - redis-data:/data
+    deploy:
+      placement:
+        constraints: [node.role == worker]
+
+volumes:
+  redis-data:
+    driver: local
