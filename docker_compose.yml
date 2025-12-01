@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   web:
-    image: anhhuy/my_hit_counter:latest
+    image: ptanhhuy9105/my_hit_counter:latest
     ports:
       - "80:80"
     environment:
